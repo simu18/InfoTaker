@@ -1,0 +1,91 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.canvas.Canvas?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.SplitPane?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.VBox?>
+
+<BorderPane xmlns="http://javafx.com/javafx"
+            xmlns:fx="http://javafx.com/fxml"
+            fx:controller="client.gui.MainController">
+
+    <!-- Top bar (already working) -->
+    <top>
+        <HBox spacing="10" alignment="CENTER_LEFT">
+            <padding>
+                <Insets top="10" right="10" bottom="10" left="10"/>
+            </padding>
+            <Label fx:id="welcomeLabel" text="%main.welcome" style="-fx-font-size:16px;"/>
+            <Region HBox.hgrow="ALWAYS"/>
+            <Label text="%label.language"/>
+            <ComboBox fx:id="langCombo" prefWidth="120"/>
+        </HBox>
+    </top>
+
+    <!-- Center: split pane with TableView and Canvas -->
+    <center>
+        <SplitPane dividerPositions="0.6" prefHeight="400" prefWidth="800">
+            <items>
+                <!-- Left side: Table -->
+                <VBox spacing="5">
+                    <padding>
+                        <Insets top="10" right="10" bottom="10" left="10"/>
+                    </padding>
+                    <Label text="%label.collection"/>
+                    <TableView fx:id="tableView" prefWidth="500">
+                        <columns>
+                            <TableColumn fx:id="colId"         text="%col.id"           prefWidth="50"/>
+                            <TableColumn fx:id="colName"       text="%col.name"         prefWidth="100"/>
+                            <TableColumn fx:id="colCoordX"     text="%col.coordX"       prefWidth="75"/>
+                            <TableColumn fx:id="colCoordY"     text="%col.coordY"       prefWidth="75"/>
+                            <TableColumn fx:id="colMinPoint"   text="%col.minimalPoint" prefWidth="75"/>
+                            <TableColumn fx:id="colAvgPoint"   text="%col.averagePoint" prefWidth="75"/>
+                            <TableColumn fx:id="colDifficulty" text="%col.difficulty"   prefWidth="75"/>
+                            <TableColumn fx:id="colAuthor"     text="%col.author"       prefWidth="100"/>
+                        </columns>
+                    </TableView>
+                </VBox>
+
+
+                <!-- Right side: Canvas -->
+                <VBox spacing="5">
+                    <padding>
+                        <Insets top="10" right="10" bottom="10" left="10"/>
+                    </padding>
+                    <Label text="%label.visualization"/>
+                    <Canvas fx:id="drawCanvas" width="300" height="400" style="-fx-border-color:gray;"/>
+                </VBox>
+
+            </items>
+        </SplitPane>
+
+    </center>
+
+    <!-- Bottom: command buttons -->
+    <bottom>
+        <HBox spacing="10" alignment="CENTER">
+            <padding>
+                <Insets top="10" right="10" bottom="10" left="10"/>
+            </padding>
+            <Button fx:id="btnAdd"                   text="%btn.add" />
+            <Button fx:id="btnUpdate"                text="%btn.update" />
+            <Button fx:id="btnRemoveById"            text="%btn.removeById" />
+            <Button fx:id="btnRemoveLower"           text="%btn.removeLower" />
+            <Button fx:id="btnAverage"               text="%btn.average" />
+            <Button fx:id="btnDescMinimal"           text="%btn.printDesc" />
+            <Button fx:id="btnFilterByName"          text="%btn.filter" />
+            <Button fx:id="btnRefresh"               text="%btn.refresh" />
+            <Button fx:id="btnHelp"                  text="%btn.help" />
+            <Button fx:id="btnExit"                  text="%btn.exit" />
+        </HBox>
+    </bottom>
+
+</BorderPane>

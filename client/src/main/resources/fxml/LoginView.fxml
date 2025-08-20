@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox xmlns="http://javafx.com/javafx/8"
+      xmlns:fx="http://javafx.com/fxml"
+      fx:controller="client.gui.LoginController"
+      spacing="10" alignment="CENTER">
+
+    <padding>
+        <Insets top="20" right="20" bottom="20" left="20" />
+    </padding>
+
+    <Label text="%login.prompt" />
+    <TextField fx:id="loginField" promptText="%login.prompt" />
+    <Label text="%password.prompt" />
+    <PasswordField fx:id="passwordField" promptText="%password.prompt" />
+    <HBox spacing="10" alignment="CENTER">
+        <Button fx:id="registerButton" text="%button.register" />
+        <Button fx:id="loginButton"    text="%button.login" />
+    </HBox>
+    <Label fx:id="messageLabel" text="" />
+</VBox>
+
